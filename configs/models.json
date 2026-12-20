@@ -1,6 +1,26 @@
 {
-  "qwen": {"owner": "student-1", "model": "Qwen/Qwen3-4B-Instruct-2507", "license": "Apache-2.0"},
-  "phi": {"owner": "student-1", "model": "microsoft/Phi-4-mini-instruct", "license": "MIT"},
-  "smollm": {"owner": "student-2", "model": "HuggingFaceTB/SmolLM3-3B", "license": "Apache-2.0"},
-  "granite": {"owner": "student-2", "model": "ibm-granite/granite-3.3-2b-instruct", "license": "Apache-2.0"}
+  "qwen": {
+    "owner": "student-1",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "license": "Apache-2.0",
+    "revision": "cdbee75f17c01a7cc42f958dc650907174af0554"
+  },
+  "phi": {
+    "owner": "student-1",
+    "model": "microsoft/Phi-4-mini-instruct",
+    "license": "MIT",
+    "revision": "cfbefacb99257ffa30c83adab238a50856ac3083"
+  },
+  "smollm": {
+    "owner": "student-2",
+    "model": "HuggingFaceTB/SmolLM3-3B",
+    "license": "Apache-2.0",
+    "revision": "fcdab600285a1a9288ed2b08a38e2499bb9cca79"
+  },
+  "granite": {
+    "owner": "student-2",
+    "model": "ibm-granite/granite-3.3-2b-instruct",
+    "license": "Apache-2.0",
+    "revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0"
+  }
 }

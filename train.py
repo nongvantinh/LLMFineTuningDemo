@@ -26,7 +26,7 @@ def main():
     p.add_argument('--model', required=True, choices=CONFIGS)
     p.add_argument('--data', default='data')
     p.add_argument('--run-dir', required=True)
-    p.add_argument('--revision', default='main')
+    p.add_argument('--revision', default=None, help='Override pinned model revision explicitly')
     p.add_argument('--max-steps', type=int, default=100)
     p.add_argument('--eval-count', type=int, default=100)
     p.add_argument('--eval-split', choices=['validation','test'], default='test')
@@ -54,7 +54,7 @@ def main():
     train_rows = load_split(data, 'train')
     val_rows = load_split(data, 'validation')
     eval_rows = load_split(data, args.eval_split)[:args.eval_count]
-    revision = HfApi().model_info(model_id, revision=args.revision).sha
+    revision = HfApi().model_info(model_id, revision=args.revision or CONFIGS[args.model]['revision']).sha
     if not revision:
         raise RuntimeError('Cannot resolve immutable model revision')
     dtype = torch.bfloat16 if torch.cuda.get_device_capability(0)[0] >= 8 and torch.cuda.is_bf16_supported() else torch.float16

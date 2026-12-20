@@ -49,3 +49,15 @@ See configs/models.json and the model cards for applicable licenses. Review befo
 ## Presentation
 
 See [44-slide plan](docs/slide-plan.md). Final slides use actual runs from all four models. Local tests and notebook validation do not prove GPU compatibility: each assigned model must first complete its smoke test.
+
+## Optional Kaggle CLI workflow
+
+The default model revisions in configs/models.json are pinned to verified public Hugging Face commits. Use the same source revision for all four experiments.
+
+For the authenticated remote-execution host, prepare a notebook without launching it:
+
+    uv run --locked python prepare_kaggle.py --username YOUR_KAGGLE_USERNAME --model qwen --mode smoke
+    uv run --locked kaggle quota
+    uv run --locked kaggle kernels push -p generated/llm-qwen-smoke
+
+Pushing consumes your free GPU quota. Do not repeat a push when the outcome is uncertain; reconcile remote notebook status first. Record the returned version and use owner/slug/version for status, logs and output retrieval. No competition is attached or submitted.
