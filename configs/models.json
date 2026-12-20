@@ -1,0 +1,6 @@
+{
+  "qwen": {"owner": "student-1", "model": "Qwen/Qwen3-4B-Instruct-2507", "license": "Apache-2.0"},
+  "phi": {"owner": "student-1", "model": "microsoft/Phi-4-mini-instruct", "license": "MIT"},
+  "smollm": {"owner": "student-2", "model": "HuggingFaceTB/SmolLM3-3B", "license": "Apache-2.0"},
+  "granite": {"owner": "student-2", "model": "ibm-granite/granite-3.3-2b-instruct", "license": "Apache-2.0"}
+}

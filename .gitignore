@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+runs/
+data/
+generated/
+.env
+.env.*
+.kaggle/
+kaggle.json
+access_token
+*.safetensors
+*.bin
+*.pt
+*.pth
