@@ -13,3 +13,4 @@ access_token
 *.bin
 *.pt
 *.pth
+artifacts/

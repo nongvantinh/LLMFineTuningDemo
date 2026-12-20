@@ -11,7 +11,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--username',required=True)
     p.add_argument('--model',choices=MODELS,required=True)
-    p.add_argument('--mode',choices=['smoke','full'],default='smoke')
+    p.add_argument('--mode',choices=['smoke','validation','full'],default='smoke')
     p.add_argument('--output',type=Path,default=Path('generated'))
     a=p.parse_args()
     if not re.fullmatch(r'[a-zA-Z0-9_-]+',a.username):
@@ -23,7 +23,8 @@ def main():
     out.mkdir(parents=True)
     name=slug+'.ipynb'
     steps,count=(5,10) if a.mode=='smoke' else (100,100)
-    nb=build(a.model,steps,count)
+    split='test' if a.mode=='full' else 'validation'
+    nb=build(a.model,steps,count,eval_split=split,run_suffix='-'+a.mode)
     path=out/name
     path.write_text(json.dumps(nb,indent=1)+'\n')
     meta={'id':f'{a.username}/{slug}','title':f'LLM {a.model} {a.mode}',
@@ -34,7 +35,7 @@ def main():
     (out/'kernel-metadata.json').write_text(json.dumps(meta,indent=2)+'\n')
     record={'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
             'notebook_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),
-            'model':a.model,'model_revision':MODELS[a.model]['revision'],'steps':steps,'eval_count':count,
+            'model':a.model,'model_revision':MODELS[a.model]['revision'],'steps':steps,'eval_count':count,'eval_split':split,'mode':a.mode,
             'kernel_id':meta['id'],'machine_shape':meta['machine_shape']}
     (out/'experiment.json').write_text(json.dumps(record,indent=2)+'\n')
     print(out)

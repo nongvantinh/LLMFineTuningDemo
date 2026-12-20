@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parent
 FILES=('dataset.py','metrics.py','train.py','requirements.txt','configs/models.json')
 MODELS=json.loads((ROOT/'configs/models.json').read_text())
 
-def build(model='qwen', steps=5, eval_count=10):
+def build(model='qwen', steps=5, eval_count=10, eval_split=None, run_suffix=None):
     if model not in MODELS or steps<1 or eval_count<1:
         raise ValueError('Invalid run configuration')
     cells=[]
@@ -17,7 +17,11 @@ def build(model='qwen', steps=5, eval_count=10):
             d.update(execution_count=None,outputs=[])
         cells.append(d)
     cell('markdown','# Four-model QLoRA demo\nSelect GPU and enable Internet for public model downloads. Use your own Kaggle account. Smoke test uses validation, full run uses held-out test. No competition submission.\n')
-    cell('code',f"MODEL = {model!r} # qwen | phi | smollm | granite\nMAX_STEPS = {steps}\nEVAL_COUNT = {eval_count}\nEVAL_SPLIT = 'validation' if MAX_STEPS < 100 else 'test'\nRUN_DIR = '/kaggle/working/runs/' + MODEL + ('-smoke' if MAX_STEPS < 100 else '-full')\n")
+    split = eval_split or ('validation' if steps < 100 else 'test')
+    suffix = run_suffix or ('-smoke' if steps < 100 else '-full')
+    if split not in ('validation', 'test'):
+        raise ValueError('Invalid eval split')
+    cell('code',f"MODEL = {model!r} # qwen | phi | smollm | granite\nMAX_STEPS = {steps}\nEVAL_COUNT = {eval_count}\nEVAL_SPLIT = {split!r}\nRUN_DIR = '/kaggle/working/runs/' + MODEL + {suffix!r}\n")
     cell('code','from pathlib import Path\nimport subprocess, sys, os\nroot = Path("/kaggle/working/llm-demo")\nroot.mkdir(parents=True, exist_ok=True)\nfiles = '+repr({f:(ROOT/f).read_text() for f in FILES})+'\nfor name, body in files.items():\n    p = root / name\n    p.parent.mkdir(parents=True, exist_ok=True)\n    p.write_text(body)\nsubprocess.run([sys.executable, "-m", "pip", "install", "-r", str(root / "requirements.txt")], check=True)\n')
     cell('code','env = dict(os.environ, CUDA_VISIBLE_DEVICES="0")\nsubprocess.run([sys.executable, str(root / "train.py"), "--model", MODEL, "--data", str(root / "data"), "--run-dir", RUN_DIR, "--max-steps", str(MAX_STEPS), "--eval-count", str(EVAL_COUNT), "--eval-split", EVAL_SPLIT], env=env, check=True)\n')
     cell('code','import json\nprint(json.dumps(json.loads((Path(RUN_DIR) / "manifest.json").read_text()), indent=2))\n')
