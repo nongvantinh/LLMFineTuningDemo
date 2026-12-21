@@ -1,0 +1,266 @@
+{
+  "dataset": {
+    "seed": 42,
+    "type": "synthetic rule-based task selection",
+    "splits": {
+      "train": {
+        "count": 600,
+        "sha256": "9d3e1ce5c852ea7fac8ac424ec6853970ac138e20c4f1728be12b23f6482c88a"
+      },
+      "validation": {
+        "count": 100,
+        "sha256": "add99d373a71f19837cd20f57b3c4d38ed2ae1bd6ab0dd950ff66214c1d749d7"
+      },
+      "test": {
+        "count": 100,
+        "sha256": "00217eb19cfceed4b06a11058b480d20a5d0cd89e860d91aa1050dab1a1ae170"
+      }
+    }
+  },
+  "models": {
+    "qwen": {
+      "status": "complete",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "base": {
+        "n": 100,
+        "json_valid": 1.0,
+        "schema_valid": 1.0,
+        "correct": 0.47,
+        "mean_latency_s": 2.1129335127500055
+      },
+      "tuned": {
+        "n": 100,
+        "json_valid": 1.0,
+        "schema_valid": 1.0,
+        "correct": 0.98,
+        "mean_latency_s": 2.976768506169999
+      },
+      "paired": {
+        "fixed": 53,
+        "regressed": 2,
+        "both_correct": 45,
+        "both_wrong": 0
+      },
+      "gpu": "Tesla T4",
+      "dtype": "torch.float16",
+      "trainable_parameters": 16515072,
+      "training_seconds": 828.7423464930001,
+      "peak_gpu_bytes": 4983041536,
+      "mean_training_loss": 0.03958044547587633,
+      "loss_history": [
+        {
+          "step": 5,
+          "loss": 0.3348
+        },
+        {
+          "step": 10,
+          "loss": 0.0899
+        },
+        {
+          "step": 15,
+          "loss": 0.0361
+        },
+        {
+          "step": 20,
+          "loss": 0.0413
+        },
+        {
+          "step": 25,
+          "loss": 0.0381
+        },
+        {
+          "step": 30,
+          "loss": 0.0318
+        },
+        {
+          "step": 35,
+          "loss": 0.0414
+        },
+        {
+          "step": 40,
+          "loss": 0.0209
+        },
+        {
+          "step": 45,
+          "loss": 0.028
+        },
+        {
+          "step": 50,
+          "loss": 0.0119
+        },
+        {
+          "step": 55,
+          "loss": 0.0262
+        },
+        {
+          "step": 60,
+          "loss": 0.017
+        },
+        {
+          "step": 65,
+          "loss": 0.0162
+        },
+        {
+          "step": 70,
+          "loss": 0.0188
+        },
+        {
+          "step": 75,
+          "loss": 0.008
+        },
+        {
+          "step": 80,
+          "loss": 0.0063
+        },
+        {
+          "step": 85,
+          "loss": 0.0086
+        },
+        {
+          "step": 90,
+          "loss": 0.0076
+        },
+        {
+          "step": 95,
+          "loss": 0.0048
+        },
+        {
+          "step": 100,
+          "loss": 0.004
+        }
+      ],
+      "adapter_bytes": 66126768,
+      "adapter_sha256": "52770c9d486e555b5f57a03ddbc14ed1db5112fbd86351fba094ae09f50ebf89",
+      "manifest_sha256": "66241368f80997d5f341e39af0f72da53376a589a89a7a4518cda73657cdfa37",
+      "adapter_reload_verified": true
+    },
+    "phi": {
+      "status": "complete",
+      "model": "microsoft/Phi-4-mini-instruct",
+      "revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+      "base": {
+        "n": 100,
+        "json_valid": 0.0,
+        "schema_valid": 0.0,
+        "correct": 0.0,
+        "mean_latency_s": 2.466892543339993
+      },
+      "tuned": {
+        "n": 100,
+        "json_valid": 1.0,
+        "schema_valid": 1.0,
+        "correct": 0.97,
+        "mean_latency_s": 1.4869266289700067
+      },
+      "paired": {
+        "fixed": 97,
+        "regressed": 0,
+        "both_correct": 0,
+        "both_wrong": 3
+      },
+      "gpu": "Tesla T4",
+      "dtype": "torch.float16",
+      "trainable_parameters": 11534336,
+      "training_seconds": 579.4582136890001,
+      "peak_gpu_bytes": 6136441856,
+      "mean_training_loss": 0.05820311907678843,
+      "loss_history": [
+        {
+          "step": 5,
+          "loss": 0.5107
+        },
+        {
+          "step": 10,
+          "loss": 0.1089
+        },
+        {
+          "step": 15,
+          "loss": 0.0621
+        },
+        {
+          "step": 20,
+          "loss": 0.0488
+        },
+        {
+          "step": 25,
+          "loss": 0.0515
+        },
+        {
+          "step": 30,
+          "loss": 0.0394
+        },
+        {
+          "step": 35,
+          "loss": 0.0556
+        },
+        {
+          "step": 40,
+          "loss": 0.04
+        },
+        {
+          "step": 45,
+          "loss": 0.05
+        },
+        {
+          "step": 50,
+          "loss": 0.025
+        },
+        {
+          "step": 55,
+          "loss": 0.0257
+        },
+        {
+          "step": 60,
+          "loss": 0.0298
+        },
+        {
+          "step": 65,
+          "loss": 0.0301
+        },
+        {
+          "step": 70,
+          "loss": 0.0223
+        },
+        {
+          "step": 75,
+          "loss": 0.0129
+        },
+        {
+          "step": 80,
+          "loss": 0.0086
+        },
+        {
+          "step": 85,
+          "loss": 0.0127
+        },
+        {
+          "step": 90,
+          "loss": 0.0094
+        },
+        {
+          "step": 95,
+          "loss": 0.0071
+        },
+        {
+          "step": 100,
+          "loss": 0.0134
+        }
+      ],
+      "adapter_bytes": 46171456,
+      "adapter_sha256": "f86f14832cfc5bcdcdcdbdb25b412bb83dd82ee4bb9f9c5ee0d079e74634b966",
+      "manifest_sha256": "076dbb8503fb2848644e9f752c1676aaaaaa635f580b49e05c1ff5ee2133e8b1",
+      "adapter_reload_verified": true
+    },
+    "smollm": {
+      "status": "pending",
+      "model": "HuggingFaceTB/SmolLM3-3B",
+      "revision": "fcdab600285a1a9288ed2b08a38e2499bb9cca79"
+    },
+    "granite": {
+      "status": "pending",
+      "model": "ibm-granite/granite-3.3-2b-instruct",
+      "revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0"
+    }
+  }
+}

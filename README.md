@@ -11,11 +11,11 @@ Coursework: four distinct instruction models, one dataset, one training pipeline
 | Student 2 | SmolLM3-3B | [SmolLM](notebooks/smollm.ipynb) |
 | Student 2 | Granite-3.3-2B-Instruct | [Granite](notebooks/granite.ipynb) |
 
-1. Download your assigned .ipynb file from GitHub (raw/download button). Create a private Kaggle notebook and import it.
-2. Select GPU T4 and enable Internet for public model weights and dependencies. Each run uses one visible GPU; dual T4 memory is not pooled.
-3. Run all cells with MAX_STEPS=5 and EVAL_COUNT=10 (validation smoke test). Confirm manifest status complete, finite training loss, adapter reload verified, and baseline/tuned predictions present. If it fails, save logs and diagnose before retrying.
-4. Run the full comparable experiment with MAX_STEPS=100 and EVAL_COUNT=100 in a fresh execution. At 100 steps the notebook uses the held-out test split. Do not tune on test outcomes.
-5. Download the entire runs directory. Share manifest.json, training_log.json, base_metrics.json, tuned_metrics.json, raw predictions, adapter and relevant logs, source commit and exact notebook version. Keep large artifacts and secrets outside Git.
+**Start with the [classmate handoff](docs/classmate-handoff.md)** for the three exact notebook phases and evidence checklist.
+
+Current results: Qwen 47% to 98%; Phi 0% to 97% on 100 held-out examples. See the [interim comparative report](docs/comparison.md), [machine-readable results](results/comparison.json), and [full measured run records](docs/measured-results.md). SmolLM and Granite are pending.
+
+Run smoke (5 steps, validation/10), then qualification (100 steps, validation/100), then final (100 steps, test/100) in fresh private Kaggle executions with T4 and Internet. Never tune on the test split. Share the complete run artifacts privately, not in Git.
 
 Notebooks are generated from train.py, dataset.py, metrics.py and configs/models.json, not independently maintained. Regenerate after changes: python make_notebook.py, then for each model run python make_notebook.py --model MODEL --output notebooks/MODEL.ipynb.
 
