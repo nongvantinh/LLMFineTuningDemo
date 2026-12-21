@@ -48,6 +48,14 @@ See configs/models.json and the model cards for applicable licenses. Review befo
 
 ## Presentation
 
+**Interim coursework deliverables:** [PowerPoint (44 slides)](docs/deliverables/LLM_Fine_Tuning_Comparison_Interim.pptx) and [Word report](docs/deliverables/LLM_Fine_Tuning_Comparison_Report_Interim.docx). Qwen and Phi results are measured; SmolLM and Granite remain pending.
+
+The editable generation sources and pinned npm dependencies are in [tools/presentation](tools/presentation). Rebuild from the repository root with:
+
+    npm ci --prefix tools/presentation
+    node tools/presentation/build.js
+    uv run --no-project --with python-docx==1.2.0 python tools/presentation/report.py
+
 See [44-slide plan](docs/slide-plan.md). Final slides use actual runs from all four models. Local tests and notebook validation do not prove GPU compatibility: each assigned model must first complete its smoke test.
 
 ## Optional Kaggle CLI workflow

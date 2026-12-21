@@ -1,0 +1,5 @@
+{
+  "name": "llm-fine-tuning-presentation",
+  "private": true,
+  "dependencies": {"pptxgenjs": "4.0.0"}
+}

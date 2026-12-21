@@ -14,3 +14,4 @@ access_token
 *.pt
 *.pth
 artifacts/
+node_modules/
